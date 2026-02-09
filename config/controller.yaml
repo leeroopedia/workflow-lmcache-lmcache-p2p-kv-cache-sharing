@@ -1,0 +1,19 @@
+# LMCache Controller Configuration
+# The controller is a lightweight metadata service that coordinates P2P cache sharing.
+
+# Controller REST API
+host: "localhost"
+port: 9000
+
+# ZMQ ports for worker communication
+monitor_ports:
+  pull: 8300    # Workers push heartbeats/updates here (PULL socket)
+  reply: 8400   # Workers send requests here (ROUTER socket)
+
+# Health monitoring
+health_check_interval: 30       # Seconds between health checks (0 = disabled)
+lmcache_worker_timeout: 60      # Seconds before a worker is considered dead
+
+# Full sync settings
+full_sync_completion_threshold: 0.8   # Fraction of keys needed for sync success
+full_sync_timeout_s: 300.0            # Max seconds for full sync

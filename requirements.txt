@@ -1,0 +1,22 @@
+# Core dependencies
+pyyaml>=6.0
+msgspec>=0.18.0
+pyzmq>=25.0
+
+# LLM serving
+vllm>=0.7.0
+lmcache>=0.2.0
+
+# API server
+fastapi>=0.100.0
+uvicorn>=0.23.0
+
+# ML / Tensor
+torch>=2.0.0
+
+# NIXL transfer (install separately)
+# nixl  # See: https://github.com/ai-dynamo/nixl
+
+# HTTP client (for examples)
+openai>=1.0.0
+httpx>=0.24.0

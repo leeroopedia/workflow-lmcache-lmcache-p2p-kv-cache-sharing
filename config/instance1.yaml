@@ -1,0 +1,32 @@
+# LMCache P2P Configuration - Instance 1
+# Each vLLM instance needs its own config with unique ports and instance ID.
+
+# Cache chunk size (number of tokens per chunk)
+chunk_size: 256
+
+# Local CPU backend for multi-tier caching (local + P2P)
+local_cpu: True
+max_local_cpu_size: 5  # GB
+
+# Async loading for better performance
+enable_async_loading: True
+
+# --- P2P Configuration ---
+enable_p2p: True
+p2p_host: "localhost"
+p2p_init_ports: 8200       # NIXL initialization port
+p2p_lookup_ports: 8201     # NIXL lookup/data request port
+transfer_channel: "nixl"   # Transfer backend (NIXL for RDMA/GPU-direct)
+
+# --- Controller Configuration ---
+enable_controller: True
+lmcache_instance_id: "lmcache_instance_1"
+controller_pull_url: "localhost:8300"   # ZMQ PUSH->PULL to controller
+controller_reply_url: "localhost:8400"  # ZMQ REQ->ROUTER to controller
+lmcache_worker_ports: 8500             # Worker internal communication port
+
+# --- Performance Tuning ---
+extra_config:
+  lookup_backoff_time: 0.001              # Seconds between lookup retries
+  p2p_socket_recv_timeout_ms: 30000       # ZMQ receive timeout (ms)
+  p2p_socket_send_timeout_ms: 10000       # ZMQ send timeout (ms)
